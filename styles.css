@@ -1,0 +1,66 @@
+/* =========================================
+   1. Reading Progress Indicator
+   ========================================= */
+.progress-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px; /* Adjust thickness as needed */
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  z-index: 9999;
+  
+  /* Initial state and origin */
+  transform-origin: left;
+  transform: scaleX(0);
+  
+  /* Scroll-driven animation binding */
+  animation: fill-progress linear forwards;
+  animation-timeline: scroll(root);
+}
+
+@keyframes fill-progress {
+  to { 
+    transform: scaleX(1); 
+  }
+}
+
+/* =========================================
+   2. Scroll Reveal Cards
+   ========================================= */
+.reveal-card {
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(40px);
+  
+  /* View-driven animation binding */
+  animation: slide-up-reveal linear forwards;
+  animation-timeline: view();
+  
+  /* Choreograph entrance: Start 10% into view, finish by 40% containment */
+  animation-range: entry 10% contain 40%;
+}
+
+@keyframes slide-up-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   3. Accessibility: Reduced Motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .progress-indicator {
+    /* Hide the progress bar entirely for users preferring reduced motion */
+    display: none; 
+  }
+  
+  .reveal-card {
+    /* Remove animations and ensure elements are fully visible */
+    animation: none;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
